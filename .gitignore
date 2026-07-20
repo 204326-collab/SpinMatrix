@@ -1,0 +1,13 @@
+# .NET
+bin/
+obj/
+*.user
+.vs/
+
+# Python
+__pycache__/
+.venv/
+*.pyc
+
+# Modelos entrenados (pesados)
+PyInferenceService/models/*.pt

@@ -1,0 +1,46 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ImageLabApp.Core", "ImageLabApp.Core\ImageLabApp.Core.csproj", "{B524FA33-95B2-417A-B83F-978CB9EA0899}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ImageLabApp.CvOps", "ImageLabApp.CvOps\ImageLabApp.CvOps.csproj", "{317DED50-706F-4634-A73B-25F45A429E02}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ImageLabApp.Mqtt", "ImageLabApp.Mqtt\ImageLabApp.Mqtt.csproj", "{2FCA36A8-587F-4D92-BCE8-A6DCFDE7DCF8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ImageLabApp.Inference", "ImageLabApp.Inference\ImageLabApp.Inference.csproj", "{41992299-16C5-4412-BE47-7A8618D318F2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ImageLabApp.UI", "ImageLabApp.UI\ImageLabApp.UI.csproj", "{513E1A0F-F02F-434E-A629-97354F7DC87D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B524FA33-95B2-417A-B83F-978CB9EA0899}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B524FA33-95B2-417A-B83F-978CB9EA0899}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B524FA33-95B2-417A-B83F-978CB9EA0899}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B524FA33-95B2-417A-B83F-978CB9EA0899}.Release|Any CPU.Build.0 = Release|Any CPU
+		{317DED50-706F-4634-A73B-25F45A429E02}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{317DED50-706F-4634-A73B-25F45A429E02}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{317DED50-706F-4634-A73B-25F45A429E02}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{317DED50-706F-4634-A73B-25F45A429E02}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2FCA36A8-587F-4D92-BCE8-A6DCFDE7DCF8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2FCA36A8-587F-4D92-BCE8-A6DCFDE7DCF8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2FCA36A8-587F-4D92-BCE8-A6DCFDE7DCF8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2FCA36A8-587F-4D92-BCE8-A6DCFDE7DCF8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{41992299-16C5-4412-BE47-7A8618D318F2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{41992299-16C5-4412-BE47-7A8618D318F2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{41992299-16C5-4412-BE47-7A8618D318F2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{41992299-16C5-4412-BE47-7A8618D318F2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{513E1A0F-F02F-434E-A629-97354F7DC87D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{513E1A0F-F02F-434E-A629-97354F7DC87D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{513E1A0F-F02F-434E-A629-97354F7DC87D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{513E1A0F-F02F-434E-A629-97354F7DC87D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,173 @@
+<UserControl x:Class="ImageLabApp.UI.Views.Unit2View"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis" />
+    </UserControl.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <TextBlock Text="{Binding ErrorText}" Style="{StaticResource ErrorText}" />
+
+            <GroupBox Header="Histograma y transformaciones de intensidad">
+                <StackPanel>
+                    <!-- Interruptor Automático / Manual -->
+                    <StackPanel Orientation="Horizontal" Margin="4">
+                        <ToggleButton x:Name="AutoToggle" IsChecked="{Binding IsAutoMode}" Padding="8,4" MinWidth="140">
+                            <ToggleButton.Style>
+                                <Style TargetType="ToggleButton">
+                                    <Setter Property="Content" Value="Modo: Manual" />
+                                    <Style.Triggers>
+                                        <Trigger Property="IsChecked" Value="True">
+                                            <Setter Property="Content" Value="Modo: Automático" />
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ToggleButton.Style>
+                        </ToggleButton>
+                        <Button Content="Aplicar ajuste sugerido" Command="{Binding ApplyAutoCommand}"
+                                Margin="10,0" Padding="8,4"
+                                Visibility="{Binding IsAutoMode, Converter={StaticResource BoolToVis}}" />
+                    </StackPanel>
+                    <TextBlock Text="{Binding DiagnosisText}" Margin="6" TextWrapping="Wrap" FontStyle="Italic"
+                               Visibility="{Binding IsAutoMode, Converter={StaticResource BoolToVis}}" />
+
+                    <UniformGrid Rows="1">
+                        <StackPanel>
+                            <Border Style="{StaticResource ImageBorder}" Height="220">
+                                <Image Source="{Binding Original}" />
+                            </Border>
+                            <TextBlock Text="Original (gris)" Style="{StaticResource ImageCaption}" />
+                            <Border Style="{StaticResource ImageBorder}" Height="100">
+                                <Image Source="{Binding HistogramOriginal}" Stretch="Fill" />
+                            </Border>
+                        </StackPanel>
+                        <StackPanel>
+                            <Border Style="{StaticResource ImageBorder}" Height="220">
+                                <Image Source="{Binding Processed}" />
+                            </Border>
+                            <TextBlock Text="Procesada" Style="{StaticResource ImageCaption}" />
+                            <Border Style="{StaticResource ImageBorder}" Height="100">
+                                <Image Source="{Binding HistogramProcessed}" Stretch="Fill" />
+                            </Border>
+                        </StackPanel>
+                    </UniformGrid>
+                    <TextBlock Text="{Binding StatsText}" Margin="6" FontFamily="Consolas" FontSize="11" TextWrapping="Wrap" />
+
+                    <Grid Margin="4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="60" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition /><RowDefinition /><RowDefinition />
+                        </Grid.RowDefinitions>
+                        <TextBlock Text="Brillo β" Grid.Row="0" VerticalAlignment="Center" />
+                        <Slider Grid.Row="0" Grid.Column="1" Minimum="-100" Maximum="100" TickFrequency="1" Value="{Binding Beta}" />
+                        <TextBlock Grid.Row="0" Grid.Column="2" Text="{Binding Beta, StringFormat=F0}" VerticalAlignment="Center" />
+                        <TextBlock Text="Contraste α" Grid.Row="1" VerticalAlignment="Center" />
+                        <Slider Grid.Row="1" Grid.Column="1" Minimum="0.2" Maximum="3" TickFrequency="0.05" Value="{Binding Alpha}" />
+                        <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding Alpha, StringFormat=F2}" VerticalAlignment="Center" />
+                        <TextBlock Text="Gamma γ" Grid.Row="2" VerticalAlignment="Center" />
+                        <Slider Grid.Row="2" Grid.Column="1" Minimum="0.1" Maximum="3" TickFrequency="0.05" Value="{Binding GammaValue}" />
+                        <TextBlock Grid.Row="2" Grid.Column="2" Text="{Binding GammaValue, StringFormat=F2}" VerticalAlignment="Center" />
+                    </Grid>
+                    <StackPanel Orientation="Horizontal" Margin="4">
+                        <Button Content="Estiramiento (imadjust)" Command="{Binding ApplyStretchCommand}" Margin="2" Padding="6,3" />
+                        <Button Content="Ecualización (histeq)" Command="{Binding ApplyEqualizeCommand}" Margin="2" Padding="6,3" />
+                        <Button Content="Restablecer" Command="{Binding ResetIntensityCommand}" Margin="2" Padding="6,3" />
+                        <Button Content="💾 Guardar procesada" Command="{Binding SaveImageCommand}"
+                                CommandParameter="{Binding Processed}" Margin="12,2,2,2" Padding="6,3" />
+                    </StackPanel>
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Header="Demo didáctica: correlación vs convolución (kernel asimétrico [-1 0 1])">
+                <StackPanel>
+                    <Button Content="Ejecutar demo" Command="{Binding RunConvCorrDemoCommand}" HorizontalAlignment="Left" Margin="4" Padding="8,4" />
+                    <UniformGrid Rows="1">
+                        <StackPanel>
+                            <Border Style="{StaticResource ImageBorder}" Height="200">
+                                <Image Source="{Binding CorrelationImage}" />
+                            </Border>
+                            <TextBlock Text="Correlación (kernel sin girar)" Style="{StaticResource ImageCaption}" />
+                        </StackPanel>
+                        <StackPanel>
+                            <Border Style="{StaticResource ImageBorder}" Height="200">
+                                <Image Source="{Binding ConvolutionImage}" />
+                            </Border>
+                            <TextBlock Text="Convolución (kernel girado 180°)" Style="{StaticResource ImageCaption}" />
+                        </StackPanel>
+                    </UniformGrid>
+                    <TextBlock Margin="6" FontSize="11" Foreground="#666" TextWrapping="Wrap"
+                               Text="Con un kernel asimétrico el resultado cambia de signo: los bordes claros→oscuros y oscuros→claros se intercambian (gris medio = respuesta 0)." />
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Header="Filtros lineales (convolución 2D propia, padding replicate)">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="4">
+                        <TextBlock Text="Filtro:" VerticalAlignment="Center" Margin="0,0,6,0" />
+                        <ComboBox ItemsSource="{Binding LinearFilters}" SelectedItem="{Binding SelectedLinearFilter}" Width="180" />
+                        <TextBlock Text="Kernel:" VerticalAlignment="Center" Margin="16,0,6,0" />
+                        <Slider Minimum="3" Maximum="9" TickFrequency="2" Value="{Binding KernelSize}" Width="120" />
+                        <TextBlock Text="{Binding KernelSize}" VerticalAlignment="Center" Margin="4,0" />
+                        <TextBlock Text="σ (gauss):" VerticalAlignment="Center" Margin="16,0,6,0" />
+                        <Slider Minimum="0.5" Maximum="5" TickFrequency="0.1" Value="{Binding GaussSigma}" Width="120" />
+                        <TextBlock Text="{Binding GaussSigma, StringFormat=F1}" VerticalAlignment="Center" Margin="4,0" />
+                    </StackPanel>
+                    <UniformGrid Rows="1">
+                        <StackPanel>
+                            <Border Style="{StaticResource ImageBorder}" Height="220">
+                                <Image Source="{Binding Original}" />
+                            </Border>
+                            <TextBlock Text="Original" Style="{StaticResource ImageCaption}" />
+                        </StackPanel>
+                        <StackPanel>
+                            <Border Style="{StaticResource ImageBorder}" Height="220">
+                                <Image Source="{Binding LinearOutput}" />
+                            </Border>
+                            <TextBlock Text="Filtrada" Style="{StaticResource ImageCaption}" />
+                        </StackPanel>
+                    </UniformGrid>
+                    <Button Content="💾 Guardar filtrada" Command="{Binding SaveImageCommand}"
+                            CommandParameter="{Binding LinearOutput}" HorizontalAlignment="Left" Margin="4" Padding="6,3" />
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Header="Filtros no lineales (implementación propia)">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="4">
+                        <TextBlock Text="Filtro:" VerticalAlignment="Center" Margin="0,0,6,0" />
+                        <ComboBox ItemsSource="{Binding NonLinearFilters}" SelectedItem="{Binding SelectedNonLinearFilter}" Width="140" />
+                        <TextBlock Text="Ventana:" VerticalAlignment="Center" Margin="16,0,6,0" />
+                        <Slider Minimum="3" Maximum="9" TickFrequency="2" Value="{Binding WindowSize}" Width="120" />
+                        <TextBlock Text="{Binding WindowSize}" VerticalAlignment="Center" Margin="4,0" />
+                        <TextBlock Text="σ espacial:" VerticalAlignment="Center" Margin="16,0,6,0" />
+                        <Slider Minimum="0.5" Maximum="10" TickFrequency="0.5" Value="{Binding BilateralSigmaS}" Width="100" />
+                        <TextBlock Text="{Binding BilateralSigmaS, StringFormat=F1}" VerticalAlignment="Center" Margin="4,0" />
+                        <TextBlock Text="σ intensidad:" VerticalAlignment="Center" Margin="16,0,6,0" />
+                        <Slider Minimum="5" Maximum="100" TickFrequency="5" Value="{Binding BilateralSigmaR}" Width="100" />
+                        <TextBlock Text="{Binding BilateralSigmaR, StringFormat=F0}" VerticalAlignment="Center" Margin="4,0" />
+                    </StackPanel>
+                    <UniformGrid Rows="1">
+                        <StackPanel>
+                            <Border Style="{StaticResource ImageBorder}" Height="220">
+                                <Image Source="{Binding Original}" />
+                            </Border>
+                            <TextBlock Text="Original" Style="{StaticResource ImageCaption}" />
+                        </StackPanel>
+                        <StackPanel>
+                            <Border Style="{StaticResource ImageBorder}" Height="220">
+                                <Image Source="{Binding NonLinearOutput}" />
+                            </Border>
+                            <TextBlock Text="Filtrada" Style="{StaticResource ImageCaption}" />
+                        </StackPanel>
+                    </UniformGrid>
+                    <Button Content="💾 Guardar filtrada" Command="{Binding SaveImageCommand}"
+                            CommandParameter="{Binding NonLinearOutput}" HorizontalAlignment="Left" Margin="4" Padding="6,3" />
+                </StackPanel>
+            </GroupBox>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
