@@ -24,6 +24,7 @@
 
             <BooleanToVisibilityConverter x:Key="BoolToVis" />
             <helpers:StringToVisibilityConverter x:Key="StringToVisibility" />
+            <helpers:InverseBooleanToVisibilityConverter x:Key="InverseBoolToVis" />
 
             <!-- GroupBox como tarjeta sobria: barra de acento + cabecera discreta -->
             <Style TargetType="GroupBox">

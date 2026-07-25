@@ -26,6 +26,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\ImageLabApp.Core\ImageLabApp.Core.csproj" />
+    <ProjectReference Include="..\ImageLabApp.Capture\ImageLabApp.Capture.csproj" />
     <ProjectReference Include="..\ImageLabApp.CvOps\ImageLabApp.CvOps.csproj" />
     <ProjectReference Include="..\ImageLabApp.Mqtt\ImageLabApp.Mqtt.csproj" />
     <ProjectReference Include="..\ImageLabApp.Inference\ImageLabApp.Inference.csproj" />

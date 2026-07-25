@@ -13,6 +13,7 @@ ImageLabApp.sln
 ├── ImageLabApp.UI/          WPF .NET 8, MVVM (CommunityToolkit.Mvvm + DI)
 ├── ImageLabApp.Core/        Algoritmos U1–U2 implementados desde cero (sin librerías)
 ├── ImageLabApp.CvOps/       U3–U4 + preprocesamiento de inferencia (OpenCvSharp4)
+├── ImageLabApp.Capture/     Cámaras locales (USB / integrada) vía OpenCV + DirectShow
 ├── ImageLabApp.Mqtt/        Cliente MQTT (MQTTnet v4, reconexión automática)
 ├── ImageLabApp.Inference/   Cliente HTTP hacia el microservicio Python
 └── PyInferenceService/      FastAPI + ultralytics (proyecto Python independiente)
@@ -83,8 +84,11 @@ modos no disponibles.
 
 ## Uso de la app
 
-1. **Vista en vivo** (panel izquierdo): stream continuo desde MQTT con
-   indicador de conexión (reconexión automática cada 3 s si el broker cae).
+1. **Vista en vivo** (panel izquierdo): selector de **fuente de video** con el
+   ESP32-S3-CAM por MQTT y todas las cámaras locales detectadas (webcam USB,
+   cámara integrada, cámaras virtuales tipo OBS). Al elegir una cámara aparecen
+   sus controles de **resolución** y **FPS**; cambiar de fuente libera la
+   anterior. El indicador de la cabecera refleja la fuente activa, no el broker.
 2. **Capturar frame** congela la imagen en la «mesa de laboratorio»; todas las
    pestañas trabajan sobre esa captura sin que el stream interfiera. También
    puedes **cargar una imagen de archivo** para probar sin la cámara.
@@ -110,6 +114,26 @@ modos no disponibles.
      cajas/máscaras/etiqueta sobre la imagen.
    - **Tabla de resultados**: registro de operaciones, mediciones y
      predicciones; exportable a CSV.
+
+## Cámaras locales
+
+Además del ESP32 por MQTT, la app puede tomar el video de cualquier cámara del
+equipo. Las cámaras se listan con la **enumeración de DirectShow**
+(`ImageLabApp.Capture/DirectShowDevices.cs`), no con WMI, por un motivo
+concreto: OpenCV abre las cámaras por índice, y ese índice es la posición en la
+enumeración de DirectShow. El orden que devuelve WMI **no** coincide y además
+cambia entre arranques, así que emparejar nombres por orden de WMI termina
+etiquetando mal los dispositivos.
+
+- La detección solo lee nombres: **no abre ningún dispositivo**, por lo que no
+  enciende la luz de la cámara al iniciar la app.
+- El botón de recarga (icono ↻ junto a «Fuente de video») vuelve a detectar, útil
+  si conectas la webcam con la app ya abierta.
+- La captura corre en su propio hilo y entrega frames ya convertidos; al cambiar
+  de fuente se espera a que el hilo suelte la cámara antes de abrir la siguiente
+  (si no, la reapertura falla con el dispositivo ocupado).
+- Backend **DSHOW**: es el estable en Windows para webcams USB. En las pruebas,
+  MSMF solo lograba abrir la cámara integrada.
 
 ## Pipeline fija de preprocesamiento (Fase 2)
 

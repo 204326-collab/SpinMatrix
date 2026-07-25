@@ -18,6 +18,7 @@ public partial class MainWindow : Window
         DataContext = vm;
         SourceInitialized += (_, _) => ApplyDarkTitleBar();
         Loaded += async (_, _) => await vm.StartMqttAsync();
+        Closed += (_, _) => vm.Shutdown();   // libera la cámara
     }
 
     private void ApplyDarkTitleBar()

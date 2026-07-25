@@ -38,25 +38,14 @@
                                 <Style TargetType="Ellipse">
                                     <Setter Property="Fill" Value="#EF5350" />
                                     <Style.Triggers>
-                                        <DataTrigger Binding="{Binding IsConnected}" Value="True">
+                                        <DataTrigger Binding="{Binding IsSourceLive}" Value="True">
                                             <Setter Property="Fill" Value="#66BB6A" />
                                         </DataTrigger>
                                     </Style.Triggers>
                                 </Style>
                             </Ellipse.Style>
                         </Ellipse>
-                        <TextBlock VerticalAlignment="Center" FontSize="12">
-                            <TextBlock.Style>
-                                <Style TargetType="TextBlock">
-                                    <Setter Property="Text" Value="MQTT desconectado" />
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding IsConnected}" Value="True">
-                                            <Setter Property="Text" Value="MQTT conectado" />
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </TextBlock.Style>
-                        </TextBlock>
+                        <TextBlock Text="{Binding SourceStatusLabel}" VerticalAlignment="Center" FontSize="12" />
                     </StackPanel>
                 </Border>
             </DockPanel>
@@ -71,14 +60,48 @@
             <!-- Panel izquierdo: vista en vivo -->
             <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto">
                 <StackPanel>
-                    <GroupBox Header="Vista en vivo (MQTT)">
+                    <GroupBox Header="Vista en vivo">
                         <StackPanel>
+                            <!-- Selector de fuente: ESP32 por MQTT o cámara local -->
+                            <StackPanel Orientation="Horizontal" Margin="4,0,4,4">
+                                <md:PackIcon Kind="VideoSwitch" Width="16" Height="16"
+                                             VerticalAlignment="Center" Opacity="0.7" />
+                                <TextBlock Text="Fuente de video" Margin="6,0,0,0"
+                                           VerticalAlignment="Center" FontWeight="SemiBold" />
+                                <Button Command="{Binding RefreshCamerasCommand}"
+                                        Style="{StaticResource MaterialDesignToolButton}"
+                                        ToolTip="Volver a detectar cámaras conectadas"
+                                        Margin="6,0,0,0" Padding="2" Height="24" Width="24">
+                                    <md:PackIcon Kind="Refresh" Width="16" Height="16" />
+                                </Button>
+                            </StackPanel>
+                            <ComboBox ItemsSource="{Binding Sources}" SelectedItem="{Binding SelectedSource}"
+                                      DisplayMemberPath="Display" Margin="4,0,4,8" />
+
                             <Border Style="{StaticResource ImageBorder}" Height="250">
                                 <Image Source="{Binding LiveImage}" Stretch="Uniform" />
                             </Border>
 
+                            <!-- Ajustes de la cámara local -->
+                            <StackPanel Visibility="{Binding IsCameraSource, Converter={StaticResource BoolToVis}}"
+                                        Margin="4,6,4,0">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Resolución" VerticalAlignment="Center" Width="78" FontSize="12" />
+                                    <ComboBox ItemsSource="{Binding Resolutions}"
+                                              SelectedItem="{Binding SelectedResolution}" Width="150" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                    <TextBlock Text="FPS" VerticalAlignment="Center" Width="78" FontSize="12" />
+                                    <Slider Minimum="1" Maximum="30" TickFrequency="1" Width="120"
+                                            Value="{Binding TargetFps}" />
+                                    <TextBlock Text="{Binding TargetFps}" VerticalAlignment="Center"
+                                               Margin="8,0,0,0" FontWeight="SemiBold" />
+                                </StackPanel>
+                            </StackPanel>
+
                             <TextBlock Text="{Binding ConnectionStatus}" Style="{StaticResource HintText}" />
-                            <StackPanel Orientation="Horizontal" Margin="6,0">
+                            <StackPanel Orientation="Horizontal" Margin="6,0"
+                                        Visibility="{Binding IsCameraSource, Converter={StaticResource InverseBoolToVis}}">
                                 <md:PackIcon Kind="ServerNetwork" Width="14" Height="14"
                                              VerticalAlignment="Center" Opacity="0.6" />
                                 <TextBlock Text="{Binding BrokerInfo}" Style="{StaticResource HintText}" Margin="6,0" />
