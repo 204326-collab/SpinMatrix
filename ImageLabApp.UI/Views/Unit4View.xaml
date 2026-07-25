@@ -74,12 +74,13 @@
                         </StackPanel>
                     </UniformGrid>
                     <StackPanel Orientation="Horizontal" Margin="4">
-                        <Button Content="🔎 Medir objetos (área, perímetro, centroide, circularidad)"
-                                Command="{Binding MeasureCommand}" Padding="8,4" FontWeight="Bold" />
-                        <Button Content="💾 Guardar binaria" Command="{Binding SaveImageCommand}"
-                                CommandParameter="{Binding BinaryImage}" Margin="8,0" Padding="6,3" />
-                        <Button Content="💾 Guardar etiquetada" Command="{Binding SaveImageCommand}"
-                                CommandParameter="{Binding OverlayImage}" Padding="6,3" />
+                        <Button Content="Medir objetos" Style="{StaticResource IconButtonPrimary}" Tag="Ruler"
+                                Command="{Binding MeasureCommand}" FontWeight="Bold"
+                                ToolTip="Calcula área, perímetro, centroide y circularidad por objeto" />
+                        <Button Content="Guardar binaria" Style="{StaticResource IconButton}" Tag="ContentSave"
+                                Command="{Binding SaveImageCommand}" CommandParameter="{Binding BinaryImage}" />
+                        <Button Content="Guardar etiquetada" Style="{StaticResource IconButton}" Tag="ContentSave"
+                                Command="{Binding SaveImageCommand}" CommandParameter="{Binding OverlayImage}" />
                     </StackPanel>
                     <DataGrid ItemsSource="{Binding Objects}" AutoGenerateColumns="False" IsReadOnly="True"
                               MaxHeight="200" Margin="4" HeadersVisibility="Column">

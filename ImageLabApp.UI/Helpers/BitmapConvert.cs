@@ -47,21 +47,28 @@ public static class BitmapConvert
         return bs;
     }
 
-    /// <summary>Renderiza el histograma (256 barras) como imagen Gray8.</summary>
+    /// <summary>Renderiza el histograma (256 barras) en la paleta del tema oscuro.</summary>
     public static BitmapSource RenderHistogram(int[] hist, int height = 120)
     {
         const int width = 256;
-        var px = new byte[width * height];
-        Array.Fill(px, (byte)245);
+        var px = new byte[width * height * 3];
+        // Fondo
+        for (int i = 0; i < px.Length; i += 3)
+        {
+            px[i] = 0x1A; px[i + 1] = 0x1A; px[i + 2] = 0x1A;
+        }
         int max = hist.Max();
         if (max == 0) max = 1;
         for (int x = 0; x < width; x++)
         {
             int barH = (int)Math.Round((double)hist[x] * (height - 2) / max);
             for (int y = height - barH; y < height; y++)
-                px[y * width + x] = 40;
+            {
+                int i = (y * width + x) * 3;
+                px[i] = 0x96; px[i + 1] = 0x96; px[i + 2] = 0x00; // teal (BGR)
+            }
         }
-        var bs = BitmapSource.Create(width, height, 96, 96, PixelFormats.Gray8, null, px, width);
+        var bs = BitmapSource.Create(width, height, 96, 96, PixelFormats.Bgr24, null, px, width * 3);
         bs.Freeze();
         return bs;
     }

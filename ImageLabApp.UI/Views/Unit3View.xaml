@@ -53,8 +53,9 @@
                             <TextBlock Text="Resultado (IDFT de H·F)" Style="{StaticResource ImageCaption}" />
                         </StackPanel>
                     </UniformGrid>
-                    <Button Content="💾 Guardar resultado" Command="{Binding SaveImageCommand}"
-                            CommandParameter="{Binding FilteredImage}" HorizontalAlignment="Left" Margin="4" Padding="6,3" />
+                    <Button Content="Guardar resultado" Style="{StaticResource IconButton}" Tag="ContentSave"
+                            Command="{Binding SaveImageCommand}"
+                            CommandParameter="{Binding FilteredImage}" HorizontalAlignment="Left" />
                 </StackPanel>
             </GroupBox>
         </StackPanel>

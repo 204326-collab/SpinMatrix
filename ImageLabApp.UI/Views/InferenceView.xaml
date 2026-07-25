@@ -23,8 +23,8 @@
                                  IsEnabled="{Binding CanDetect}" Margin="12,4" VerticalAlignment="Center" />
                     <RadioButton Content="Segmentación" GroupName="Mode" IsChecked="{Binding ModeSegment}"
                                  IsEnabled="{Binding CanSegment}" Margin="4" VerticalAlignment="Center" />
-                    <Button Content="🚀  Enviar a modelo" Command="{Binding SendCommand}" Padding="10,5"
-                            Margin="24,0,4,0" FontWeight="Bold" />
+                    <Button Content="Enviar a modelo" Style="{StaticResource IconButtonPrimary}" Tag="Rocket"
+                            Command="{Binding SendCommand}" Margin="24,4,4,4" FontWeight="Bold" />
                     <ProgressBar IsIndeterminate="{Binding IsBusy}" Width="120" Height="14" VerticalAlignment="Center"
                                  Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}" />
                 </StackPanel>
@@ -47,8 +47,9 @@
                         </StackPanel>
                     </UniformGrid>
                     <TextBlock Text="{Binding ResultText}" Margin="6" FontWeight="SemiBold" TextWrapping="Wrap" />
-                    <Button Content="💾 Guardar resultado" Command="{Binding SaveImageCommand}"
-                            CommandParameter="{Binding ResultImage}" HorizontalAlignment="Left" Margin="4" Padding="6,3" />
+                    <Button Content="Guardar resultado" Style="{StaticResource IconButton}" Tag="ContentSave"
+                            Command="{Binding SaveImageCommand}"
+                            CommandParameter="{Binding ResultImage}" HorizontalAlignment="Left" />
                 </StackPanel>
             </GroupBox>
         </StackPanel>
