@@ -6,7 +6,16 @@
     <UseWPF>true</UseWPF>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <ApplicationIcon>Assets\appicon.ico</ApplicationIcon>
+    <AssemblyTitle>SpinMatrix</AssemblyTitle>
+    <Product>SpinMatrix</Product>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\isotype.png" />
+    <Resource Include="Assets\isotype_flat.png" />
+    <Resource Include="Assets\appicon.ico" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.3.2" />

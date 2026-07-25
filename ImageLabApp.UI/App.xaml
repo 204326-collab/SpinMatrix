@@ -3,13 +3,24 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
              xmlns:helpers="clr-namespace:ImageLabApp.UI.Helpers"
-             ShutdownMode="OnMainWindowClose">
+             ShutdownMode="OnExplicitShutdown">
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <md:BundledTheme BaseTheme="Dark" PrimaryColor="Teal" SecondaryColor="Amber" />
+                <!-- Paleta SpinMatrix: Cian Hielo (primario) + Violeta Neón (acento) -->
+                <md:CustomColorTheme BaseTheme="Dark" PrimaryColor="#00E5FF" SecondaryColor="#8C52FF" />
                 <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesign2.Defaults.xaml" />
             </ResourceDictionary.MergedDictionaries>
+
+            <!-- Superficies de la marca: Azul Noche -->
+            <SolidColorBrush x:Key="MaterialDesignPaper" Color="#0B0F19" />
+            <SolidColorBrush x:Key="MaterialDesignCardBackground" Color="#141C2E" />
+            <SolidColorBrush x:Key="MaterialDesignToolBarBackground" Color="#1B2438" />
+            <SolidColorBrush x:Key="MaterialDesignBodyLight" Color="#94A3B8" />
+            <Color x:Key="BrandNight">#0B0F19</Color>
+            <Color x:Key="BrandCyan">#00E5FF</Color>
+            <Color x:Key="BrandViolet">#8C52FF</Color>
+            <SolidColorBrush x:Key="BrandMutedBrush" Color="#94A3B8" />
 
             <BooleanToVisibilityConverter x:Key="BoolToVis" />
             <helpers:StringToVisibilityConverter x:Key="StringToVisibility" />
@@ -83,7 +94,8 @@
             <Style TargetType="ToggleButton" BasedOn="{StaticResource MaterialDesignSwitchToggleButton}" />
             <Style TargetType="ProgressBar" BasedOn="{StaticResource MaterialDesignLinearProgressBar}" />
 
-            <Style TargetType="TabControl" BasedOn="{StaticResource MaterialDesignFilledTabControl}" />
+            <!-- Pestañas sobre fondo oscuro con subrayado cian (sin relleno saturado) -->
+            <Style TargetType="TabControl" BasedOn="{StaticResource MaterialDesignTabControl}" />
 
             <Style TargetType="DataGrid" BasedOn="{StaticResource MaterialDesignDataGrid}">
                 <Setter Property="RowHeaderWidth" Value="0" />

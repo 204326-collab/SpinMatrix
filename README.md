@@ -1,4 +1,4 @@
-# ImageLab — Laboratorio de Procesamiento Digital de Imágenes
+# SpinMatrix — Digital Image Processing Engine
 
 Aplicación de escritorio (WPF, .NET 8, MVVM) que recibe imágenes en vivo de una
 cámara **ESP32-S3-CAM** vía **MQTT**, permite aplicar y comparar en tiempo real
@@ -123,6 +123,35 @@ Definida en `ImageLabApp.CvOps/InferencePreprocess.cs` y **nunca cambia**
 5. JPEG calidad 95 → HTTP multipart
 
 La normalización a [0,1] la hace internamente `ultralytics`.
+
+## Identidad visual (SpinMatrix)
+
+| Elemento | Color | HEX |
+|---|---|---|
+| Fondo principal | Azul Noche | `#0B0F19` |
+| Superficie de tarjetas | Azul profundo | `#141C2E` |
+| Primario / luz | Cian Hielo | `#00E5FF` |
+| Acento / giro | Violeta Neón | `#8C52FF` |
+| Texto secundario | Gris Muted | `#94A3B8` |
+
+- **Isotipo**: matriz 3×3 de píxeles con giro en espiral desde el centro hacia
+  afuera y estelas de movimiento, con degradado cian (centro) → violeta
+  (exterior), sobre un squircle en Azul Noche.
+- **Assets generados por código**: `tools/make_icon.py` (requiere Pillow)
+  produce `ImageLabApp.UI/Assets/`: `appicon.ico` (16→256 px), `isotype.png`
+  (con fondo squircle) e `isotype_flat.png` (sin fondo, para superponer).
+  Para regenerarlos tras cambiar el diseño:
+
+  ```powershell
+  python tools/make_icon.py
+  ```
+
+- **Splash screen** (`Views/SplashWindow.xaml`): el isotipo aparece, gira 360°
+  dejando su estela y luego entra la marca. La app espera a que la animación
+  termine (evento real, no un retardo fijo) y a que el runtime nativo de
+  OpenCV esté precargado, con un timeout de seguridad de 15 s.
+- El nombre comercial es **SpinMatrix**; los ensamblados y namespaces
+  conservan el nombre `ImageLabApp` para no romper las rutas del proyecto.
 
 ## Decisiones de diseño (no especificadas, elegidas por simplicidad)
 

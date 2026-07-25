@@ -10,18 +10,23 @@
         TextOptions.TextRenderingMode="Auto"
         Background="{DynamicResource MaterialDesignPaper}"
         FontFamily="{md:MaterialDesignFont}"
-        Title="ImageLab — Laboratorio de Procesamiento de Imágenes"
+        Title="SpinMatrix — Digital Image Processing Engine"
+        Icon="/Assets/appicon.ico"
         Width="1440" Height="900" WindowStartupLocation="CenterScreen">
     <DockPanel>
 
-        <!-- Barra superior -->
-        <md:ColorZone DockPanel.Dock="Top" Mode="PrimaryDark" Padding="16,10">
+        <!-- Barra superior: Azul Noche con filo cian (el cian es acento, no relleno) -->
+        <Border DockPanel.Dock="Top" Padding="16,10" Background="#0B0F19"
+                BorderBrush="#00E5FF" BorderThickness="0,0,0,1">
             <DockPanel>
-                <md:PackIcon Kind="Camera" Width="28" Height="28" VerticalAlignment="Center" />
+                <Image Source="/Assets/isotype_flat.png" Width="34" Height="34" VerticalAlignment="Center" />
                 <StackPanel Margin="12,0" VerticalAlignment="Center">
-                    <TextBlock Text="ImageLab" FontSize="18" FontWeight="Bold" />
-                    <TextBlock Text="Laboratorio de Procesamiento Digital de Imágenes · ESP32-S3-CAM"
-                               FontSize="11" Opacity="0.8" />
+                    <TextBlock FontSize="19">
+                        <Run Text="Spin" FontFamily="Segoe UI" FontStyle="Italic" FontWeight="Light" />
+                        <Run Text="Matrix" FontFamily="Consolas" FontWeight="Bold" />
+                    </TextBlock>
+                    <TextBlock Text="D I G I T A L   I M A G E   P R O C E S S I N G   ·   E S P 3 2 - S 3 - C A M"
+                               FontSize="9" Opacity="0.75" />
                 </StackPanel>
 
                 <!-- Indicador de conexión -->
@@ -55,7 +60,7 @@
                     </StackPanel>
                 </Border>
             </DockPanel>
-        </md:ColorZone>
+        </Border>
 
         <Grid>
             <Grid.ColumnDefinitions>

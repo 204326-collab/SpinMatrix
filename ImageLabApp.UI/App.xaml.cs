@@ -13,9 +13,13 @@ public partial class App : Application
 {
     private ServiceProvider? _services;
 
-    protected override void OnStartup(StartupEventArgs e)
+    protected override async void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+
+        // El splash se muestra mientras se inicializa el motor de procesamiento.
+        var splash = new SplashWindow();
+        splash.Show();
 
         var config = new ConfigurationBuilder()
             .SetBasePath(AppContext.BaseDirectory)
@@ -52,7 +56,38 @@ public partial class App : Application
             args.Handled = true;
         };
 
-        _services.GetRequiredService<MainWindow>().Show();
+        // Precarga de OpenCV en segundo plano: evita el tirón al abrir la pestaña de Fourier.
+        var warmup = Task.Run(WarmUpImagingEngine);
+
+        // Esperar a que termine la animación del splash (no un retardo fijo: el tiempo
+        // de arranque varía) y a que el motor esté precargado. El timeout evita que la
+        // app quede atrapada en el splash si algo se cuelga.
+        var ready = Task.WhenAll(warmup, splash.AnimationCompleted);
+        await Task.WhenAny(ready, Task.Delay(TimeSpan.FromSeconds(15)));
+
+        var main = _services.GetRequiredService<MainWindow>();
+        MainWindow = main;
+        ShutdownMode = ShutdownMode.OnMainWindowClose;
+        main.Show();
+
+        await splash.FadeOutAndCloseAsync();
+    }
+
+    /// <summary>
+    /// Fuerza la carga del runtime nativo de OpenCV con una operación trivial,
+    /// para que el primer filtro real no pague el costo de inicialización.
+    /// </summary>
+    private static void WarmUpImagingEngine()
+    {
+        try
+        {
+            var probe = new Core.GrayImage(8, 8);
+            _ = CvOps.Fourier.SpectrumOnly(probe);
+        }
+        catch
+        {
+            // Si falla, la app sigue: el error real se mostrará al usar la pestaña.
+        }
     }
 
     protected override void OnExit(ExitEventArgs e)
