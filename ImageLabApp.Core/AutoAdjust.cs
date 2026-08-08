@@ -10,24 +10,20 @@ public enum AutoDiagnosis
     Saturada
 }
 
-/// <summary>Resultado del modo automático: diagnóstico, descripción, ajuste aplicado y salida (null si no se aplica nada).</summary>
 public sealed record AutoAdjustResult(
     AutoDiagnosis Diagnosis,
     string Description,
     string AppliedAdjustment,
     GrayImage? Output);
 
-/// <summary>
-/// Tabla de decisión del curso para el modo Automático (Unidad 2):
-///   - Saturación (>5% en 0 o 255): advertencia, NO se ajusta automáticamente.
-///   - media &lt; 85  → oscura → brillo +β con β = 128 − media.
-///   - media &gt; 170 → muy clara → brillo −β con β = media − 128.
-///   - desviación estándar &lt; 40 → bajo contraste → estiramiento min-max.
-///   - P95 − P5 &lt; 100 → rango estrecho → ecualización.
-///   - Si nada aplica → imagen normal, sin cambios.
-/// </summary>
 public static class AutoAdjust
 {
+    #region Metodos
+    //******************************************************************
+    //************************** begin region **************************
+    //**************************** Metodos *****************************
+    //******************************************************************
+
     public static AutoAdjustResult Run(GrayImage gray)
     {
         var hist = Histogram.Compute(gray);
@@ -87,4 +83,9 @@ public static class AutoAdjust
             "ninguno",
             null);
     }
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
 }

@@ -13,12 +13,30 @@ using Microsoft.Win32;
 
 namespace ImageLabApp.UI.ViewModels;
 
-/// <summary>Una fuente de video seleccionable: el ESP32 por MQTT o una cámara local.</summary>
 public sealed class VideoSourceOption
 {
+    #region Propiedades
+    //******************************************************************
+    //************************** begin region **************************
+    //************************** Propiedades ***************************
+    //******************************************************************
+
     public string Display { get; }
+
     public bool IsMqtt { get; }
+
     public CameraDevice? Camera { get; }
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
+
+    #region Constructores
+    //******************************************************************
+    //************************** begin region **************************
+    //************************* Constructores **************************
+    //******************************************************************
 
     private VideoSourceOption(string display, bool isMqtt, CameraDevice? camera)
     {
@@ -27,37 +45,57 @@ public sealed class VideoSourceOption
         Camera = camera;
     }
 
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
+
+    #region Metodos
+    //******************************************************************
+    //************************** begin region **************************
+    //**************************** Metodos *****************************
+    //******************************************************************
+
     public static VideoSourceOption Mqtt() => new("ESP32-S3-CAM  ·  MQTT", true, null);
+
     public static VideoSourceOption FromCamera(CameraDevice d) => new(d.Display, false, d);
 
-    /// <summary>El lector de pantalla y la automatización de UI usan ToString().</summary>
     public override string ToString() => Display;
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
 }
 
 public partial class MainViewModel : ObservableObject
 {
+    #region Atributos
+    //******************************************************************
+    //************************** begin region **************************
+    //*************************** Atributos ****************************
+    //******************************************************************
+
     private readonly MqttImageClient _mqtt;
+
     private readonly AppSettings _settings;
+
     private readonly CaptureService _capture;
+
     private readonly CameraFrameSource _camera = new();
 
     [ObservableProperty] private BitmapSource? _liveImage;
     [ObservableProperty] private string _connectionStatus = "Sin conectar";
     [ObservableProperty] private string _statusMessage = "";
 
-    /// <summary>Conectividad del broker MQTT (independiente de la fuente elegida).</summary>
     [ObservableProperty] private bool _isMqttConnected;
 
-    /// <summary>Indicador de la cabecera: ¿está llegando video de la fuente activa?</summary>
     [ObservableProperty] private bool _isSourceLive;
 
-    /// <summary>Etiqueta del indicador de la cabecera, según la fuente activa.</summary>
     [ObservableProperty] private string _sourceStatusLabel = "Sin fuente";
 
-    /// <summary>Último frame recibido, ya en memoria, para el botón «Capturar».</summary>
     private ColorImage? _lastFrame;
 
-    // ---- Selector de fuente de video ----
     public ObservableCollection<VideoSourceOption> Sources { get; } = new();
 
     [ObservableProperty] private VideoSourceOption? _selectedSource;
@@ -71,11 +109,38 @@ public partial class MainViewModel : ObservableObject
     public string BrokerInfo => $"{_settings.BrokerIp}:{_settings.BrokerPort} — topic: {_settings.Topic}";
 
     public Unit1ViewModel Unit1 { get; }
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
+
+    #region Propiedades
+    //******************************************************************
+    //************************** begin region **************************
+    //************************** Propiedades ***************************
+    //******************************************************************
+
     public Unit2ViewModel Unit2 { get; }
+
     public Unit3ViewModel Unit3 { get; }
+
     public Unit4ViewModel Unit4 { get; }
+
     public InferenceViewModel Inference { get; }
+
     public ResultsViewModel Results { get; }
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
+
+    #region Constructores
+    //******************************************************************
+    //************************** begin region **************************
+    //************************* Constructores **************************
+    //******************************************************************
 
     public MainViewModel(
         MqttImageClient mqtt, AppSettings settings, CaptureService capture,
@@ -93,8 +158,7 @@ public partial class MainViewModel : ObservableObject
             Application.Current?.Dispatcher.BeginInvoke(() =>
             {
                 IsMqttConnected = ok;
-                // Con una cámara local activa, el estado del broker no debe pisar
-                // ni el mensaje ni el indicador de la fuente que se está viendo.
+
                 if (SelectedSource?.IsMqtt != false)
                 {
                     ConnectionStatus = detail;
@@ -113,7 +177,17 @@ public partial class MainViewModel : ObservableObject
         RefreshCameras();
     }
 
-    /// <summary>Se llama una vez al cargar la ventana principal.</summary>
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
+
+    #region Metodos
+    //******************************************************************
+    //************************** begin region **************************
+    //**************************** Metodos *****************************
+    //******************************************************************
+
     public async Task StartMqttAsync()
     {
         try
@@ -129,6 +203,17 @@ public partial class MainViewModel : ObservableObject
         }
     }
 
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
+
+    #region Atributos
+    //******************************************************************
+    //************************** begin region **************************
+    //*************************** Atributos ****************************
+    //******************************************************************
+
     [RelayCommand]
     private void RefreshCameras()
     {
@@ -140,6 +225,17 @@ public partial class MainViewModel : ObservableObject
 
         SelectedSource = Sources.FirstOrDefault(s => s.Display == previous?.Display) ?? Sources[0];
     }
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
+
+    #region Metodos
+    //******************************************************************
+    //************************** begin region **************************
+    //**************************** Metodos *****************************
+    //******************************************************************
 
     partial void OnSelectedSourceChanged(VideoSourceOption? value)
     {
@@ -158,7 +254,6 @@ public partial class MainViewModel : ObservableObject
         StartCamera(value);
     }
 
-    /// <summary>Refleja en la cabecera el estado de la fuente activa, no el del broker.</summary>
     private void UpdateSourceIndicator()
     {
         if (SelectedSource is null)
@@ -175,7 +270,7 @@ public partial class MainViewModel : ObservableObject
         }
         else
         {
-            // El indicador se pone en verde recién cuando llega el primer frame.
+
             SourceStatusLabel = IsSourceLive
                 ? $"Cámara activa · {SelectedSource.Camera!.Name}"
                 : $"Abriendo {SelectedSource.Camera!.Name}…";
@@ -183,6 +278,7 @@ public partial class MainViewModel : ObservableObject
     }
 
     partial void OnSelectedResolutionChanged(CaptureResolution value) => RestartCameraIfActive();
+
     partial void OnTargetFpsChanged(int value) => RestartCameraIfActive();
 
     private void RestartCameraIfActive()
@@ -202,7 +298,7 @@ public partial class MainViewModel : ObservableObject
 
     private void OnMqttFrame(byte[] jpeg)
     {
-        // Si el usuario está viendo una cámara local, se ignora el stream remoto.
+
         if (SelectedSource?.IsMqtt == false) return;
 
         try
@@ -227,7 +323,7 @@ public partial class MainViewModel : ObservableObject
         var bmp = BitmapConvert.FromColor(frame);
         Application.Current?.Dispatcher.BeginInvoke(() =>
         {
-            if (SelectedSource?.IsMqtt != false) return;   // cambió la fuente mientras tanto
+            if (SelectedSource?.IsMqtt != false) return;
             _lastFrame = frame;
             LiveImage = bmp;
             IsSourceLive = true;
@@ -260,7 +356,7 @@ public partial class MainViewModel : ObservableObject
         try
         {
             var bytes = File.ReadAllBytes(dlg.FileName);
-            var bmp = BitmapConvert.FromJpeg(bytes); // BitmapImage decodifica png/bmp también
+            var bmp = BitmapConvert.FromJpeg(bytes);
             var color = BitmapConvert.ToColorImage(bmp);
             LiveImage = bmp;
             _lastFrame = color;
@@ -273,6 +369,10 @@ public partial class MainViewModel : ObservableObject
         }
     }
 
-    /// <summary>Libera la cámara al cerrar la ventana.</summary>
     public void Shutdown() => _camera.Dispose();
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
 }

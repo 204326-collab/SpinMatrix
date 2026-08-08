@@ -2,17 +2,41 @@ using ImageLabApp.Core;
 
 namespace ImageLabApp.UI.Services;
 
-/// <summary>
-/// "Mesa de laboratorio": guarda el frame capturado (congelado) que comparten
-/// todas las pestañas, independiente del stream en vivo.
-/// </summary>
 public sealed class CaptureService
 {
+    #region Propiedades
+    //******************************************************************
+    //************************** begin region **************************
+    //************************** Propiedades ***************************
+    //******************************************************************
+
     public ColorImage? Captured { get; private set; }
+
     public GrayImage? CapturedGray { get; private set; }
 
-    /// <summary>Se dispara en el hilo de UI cuando hay una nueva captura.</summary>
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
+
+    #region Eventos
+    //******************************************************************
+    //************************** begin region **************************
+    //**************************** Eventos *****************************
+    //******************************************************************
+
     public event Action? CaptureChanged;
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
+
+    #region Metodos
+    //******************************************************************
+    //************************** begin region **************************
+    //**************************** Metodos *****************************
+    //******************************************************************
 
     public void SetCapture(ColorImage image)
     {
@@ -20,4 +44,9 @@ public sealed class CaptureService
         CapturedGray = Grayscale.ToGray(image);
         CaptureChanged?.Invoke();
     }
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
 }

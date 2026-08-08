@@ -6,21 +6,43 @@ using MQTTnet.Protocol;
 
 namespace ImageLabApp.Mqtt;
 
-/// <summary>
-/// Cliente MQTT para recibir frames JPEG del ESP32-S3-CAM.
-/// Usa el cliente administrado de MQTTnet, que reintenta la conexión
-/// automáticamente (reconexión con espera configurada) si el broker se cae.
-/// </summary>
 public sealed class MqttImageClient : IAsyncDisposable
 {
+    #region Atributos
+    //******************************************************************
+    //************************** begin region **************************
+    //*************************** Atributos ****************************
+    //******************************************************************
+
     private readonly IManagedMqttClient _client;
+
     private string _topic = string.Empty;
 
-    /// <summary>Se dispara en un hilo de fondo con el JPEG binario completo recibido.</summary>
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
+
+    #region Eventos
+    //******************************************************************
+    //************************** begin region **************************
+    //**************************** Eventos *****************************
+    //******************************************************************
+
     public event Action<byte[]>? FrameReceived;
 
-    /// <summary>(conectado, detalle) — para el indicador de estado de la UI.</summary>
     public event Action<bool, string>? ConnectionChanged;
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
+
+    #region Constructores
+    //******************************************************************
+    //************************** begin region **************************
+    //************************* Constructores **************************
+    //******************************************************************
 
     public MqttImageClient()
     {
@@ -53,6 +75,17 @@ public sealed class MqttImageClient : IAsyncDisposable
         };
     }
 
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
+
+    #region Metodos
+    //******************************************************************
+    //************************** begin region **************************
+    //**************************** Metodos *****************************
+    //******************************************************************
+
     public async Task StartAsync(string brokerIp, int port, string topic)
     {
         _topic = topic;
@@ -82,4 +115,9 @@ public sealed class MqttImageClient : IAsyncDisposable
         await _client.StopAsync();
         _client.Dispose();
     }
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
 }

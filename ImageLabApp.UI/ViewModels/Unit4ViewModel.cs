@@ -12,11 +12,22 @@ namespace ImageLabApp.UI.ViewModels;
 
 public partial class Unit4ViewModel : ObservableObject
 {
+    #region Atributos
+    //******************************************************************
+    //************************** begin region **************************
+    //*************************** Atributos ****************************
+    //******************************************************************
+
     private readonly CaptureService _capture;
+
     private readonly ResultsStore _results;
+
     private readonly BackgroundProcessor _binProc = new();
+
     private readonly BackgroundProcessor _measureProc = new();
+
     private GrayImage? _gray;
+
     private GrayImage? _binary;
 
     public IReadOnlyList<ThresholdMethod> Methods { get; } =
@@ -58,6 +69,17 @@ public partial class Unit4ViewModel : ObservableObject
         _capture.CaptureChanged += OnCaptureChanged;
     }
 
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
+
+    #region Metodos
+    //******************************************************************
+    //************************** begin region **************************
+    //**************************** Metodos *****************************
+    //******************************************************************
+
     private void OnCaptureChanged()
     {
         _gray = _capture.CapturedGray!;
@@ -75,12 +97,19 @@ public partial class Unit4ViewModel : ObservableObject
     }
 
     partial void OnInvertBinaryChanged(bool value) => RecomputeBinary();
+
     partial void OnAdaptiveBlockSizeChanged(int value) => RecomputeBinary();
+
     partial void OnAdaptiveCChanged(double value) => RecomputeBinary();
+
     partial void OnSelectedMorphOpChanged(MorphOperation value) => RecomputeBinary();
+
     partial void OnSelectedShapeChanged(StructShape value) => RecomputeBinary();
+
     partial void OnMorphSizeChanged(int value) => RecomputeBinary();
+
     partial void OnFillHolesChanged(bool value) => RecomputeBinary();
+
     partial void OnMinAreaChanged(int value) => RecomputeBinary();
 
     private void RecomputeBinary()
@@ -195,4 +224,9 @@ public partial class Unit4ViewModel : ObservableObject
         try { BitmapConvert.Save(image, dlg.FileName); }
         catch (Exception ex) { ErrorText = "Error al guardar: " + ex.Message; }
     }
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
 }

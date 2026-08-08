@@ -2,14 +2,26 @@ using System.Windows;
 
 namespace ImageLabApp.UI.Helpers;
 
-/// <summary>
-/// Ejecuta cálculos pesados en un hilo de fondo con política "gana el último":
-/// si llega un nuevo trabajo (p. ej. el usuario sigue moviendo un slider),
-/// el resultado del trabajo anterior se descarta y no toca la UI.
-/// </summary>
 public sealed class BackgroundProcessor
 {
+    #region Atributos
+    //******************************************************************
+    //************************** begin region **************************
+    //*************************** Atributos ****************************
+    //******************************************************************
+
     private CancellationTokenSource? _cts;
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
+
+    #region Metodos
+    //******************************************************************
+    //************************** begin region **************************
+    //**************************** Metodos *****************************
+    //******************************************************************
 
     public void Run<T>(Func<T> compute, Action<T> applyOnUi, Action<Exception>? onError = null)
     {
@@ -34,4 +46,9 @@ public sealed class BackgroundProcessor
             }
         });
     }
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
 }

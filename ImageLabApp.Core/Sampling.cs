@@ -1,14 +1,13 @@
 namespace ImageLabApp.Core;
 
-/// <summary>
-/// Demos de resolución espacial y de intensidad (Unidad 1).
-/// </summary>
 public static class Sampling
 {
-    /// <summary>
-    /// Submuestreo espacial: toma 1 de cada N píxeles y lo replica en el bloque N×N,
-    /// de modo que la imagen conserva su tamaño y se aprecia el pixelado.
-    /// </summary>
+    #region Metodos
+    //******************************************************************
+    //************************** begin region **************************
+    //**************************** Metodos *****************************
+    //******************************************************************
+
     public static GrayImage Downsample(GrayImage src, int n)
     {
         if (n <= 1) return src.Clone();
@@ -22,10 +21,6 @@ public static class Sampling
         return dst;
     }
 
-    /// <summary>
-    /// Cuantización de intensidad a 2^bits niveles (bits entre 1 y 8),
-    /// reescalando los niveles resultantes al rango [0, 255] para su visualización.
-    /// </summary>
     public static GrayImage Quantize(GrayImage src, int bits)
     {
         bits = Math.Clamp(bits, 1, 8);
@@ -43,4 +38,9 @@ public static class Sampling
             dst.Pixels[i] = lut[src.Pixels[i]];
         return dst;
     }
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
 }

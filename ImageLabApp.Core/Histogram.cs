@@ -1,6 +1,5 @@
 namespace ImageLabApp.Core;
 
-/// <summary>Estadísticas derivadas del histograma (Unidad 2).</summary>
 public sealed record HistogramStats(
     double Mean,
     double StdDev,
@@ -9,11 +8,14 @@ public sealed record HistogramStats(
     double SaturatedLowPct,
     double SaturatedHighPct);
 
-/// <summary>
-/// Cálculo de histograma, estadísticas y CDF (Unidad 2). Implementación propia.
-/// </summary>
 public static class Histogram
 {
+    #region Metodos
+    //******************************************************************
+    //************************** begin region **************************
+    //**************************** Metodos *****************************
+    //******************************************************************
+
     public static int[] Compute(GrayImage img)
     {
         var hist = new int[256];
@@ -54,12 +56,11 @@ public static class Histogram
         return 255;
     }
 
-    /// <summary>LUT de ecualización a partir de la CDF del histograma (equivalente a histeq).</summary>
     public static byte[] EqualizationLut(int[] hist, int totalPixels)
     {
         var lut = new byte[256];
         long acc = 0;
-        // cdfMin: primera CDF no nula, para mapear el mínimo a 0
+
         long cdfMin = 0;
         foreach (int h in hist)
         {
@@ -73,4 +74,9 @@ public static class Histogram
         }
         return lut;
     }
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
 }

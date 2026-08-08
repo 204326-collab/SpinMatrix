@@ -5,17 +5,16 @@ namespace ImageLabApp.CvOps;
 
 public enum FreqFilterFamily { Ideal, Gaussiano, Butterworth }
 
-/// <summary>Resultado del filtrado en frecuencia: espectro log, máscara H(u,v) y la imagen filtrada.</summary>
 public sealed record FourierResult(GrayImage Spectrum, GrayImage Mask, GrayImage Filtered);
 
-/// <summary>
-/// DFT 2D y filtrado en frecuencia (Unidad 3) con OpenCvSharp.
-/// La máscara se construye directamente en coordenadas de frecuencia sin desplazar
-/// (equivalente a ifftshift de la máscara centrada), y el espectro que se muestra
-/// sí se centra (equivalente a fftshift) para su interpretación visual.
-/// </summary>
 public static class Fourier
 {
+    #region Metodos
+    //******************************************************************
+    //************************** begin region **************************
+    //**************************** Metodos *****************************
+    //******************************************************************
+
     public static FourierResult Apply(GrayImage gray, FreqFilterFamily family, bool highPass, double d0, int order)
     {
         using var src = MatConvert.ToMat(gray);
@@ -27,14 +26,11 @@ public static class Fourier
         Cv2.Merge(new[] { f32, zeros }, complex);
         Cv2.Dft(complex, complex, DftFlags.ComplexOutput);
 
-        // Espectro logarítmico para mostrar: log(1 + |F|), centrado.
         var spectrum = SpectrumImage(complex);
 
-        // Máscara H(u,v) en coordenadas sin desplazar.
         int rows = f32.Rows, cols = f32.Cols;
         using var mask = BuildMask(rows, cols, family, highPass, d0, order);
 
-        // G = H .* F (canal real e imaginario)
         Mat[] planes = Cv2.Split(complex);
         try
         {
@@ -58,7 +54,6 @@ public static class Fourier
         finally { foreach (var p in planes) p.Dispose(); }
     }
 
-    /// <summary>Solo el espectro logarítmico centrado (sin filtrar).</summary>
     public static GrayImage SpectrumOnly(GrayImage gray)
     {
         using var src = MatConvert.ToMat(gray);
@@ -81,7 +76,6 @@ public static class Fourier
             Cv2.Add(mag, new Scalar(1), mag);
             Cv2.Log(mag, mag);
 
-            // fftshift para visualización (recortando a dimensiones pares)
             using var cropped = new Mat(mag, new Rect(0, 0, mag.Cols & -2, mag.Rows & -2));
             using var shifted = cropped.Clone();
             FftShift(shifted);
@@ -107,12 +101,23 @@ public static class Fourier
         q1.CopyTo(tmp); q2.CopyTo(q1); tmp.CopyTo(q2);
     }
 
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
+
+    #region Atributos
+    //******************************************************************
+    //************************** begin region **************************
+    //*************************** Atributos ****************************
+    //******************************************************************
+
     private static Mat BuildMask(int rows, int cols, FreqFilterFamily family, bool highPass, double d0, int order)
     {
         var mask = new Mat(rows, cols, MatType.CV_32F);
         for (int u = 0; u < rows; u++)
         {
-            // coordenada de frecuencia con envoltura (equivalente a máscara centrada + ifftshift)
+
             double du = u <= rows / 2 ? u : u - rows;
             for (int v = 0; v < cols; v++)
             {
@@ -131,9 +136,20 @@ public static class Fourier
         return mask;
     }
 
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
+
+    #region Metodos
+    //******************************************************************
+    //************************** begin region **************************
+    //**************************** Metodos *****************************
+    //******************************************************************
+
     private static GrayImage MaskImage(Mat mask)
     {
-        // Mostrar la máscara centrada, como se dibuja en clase.
+
         using var scaled = new Mat();
         mask.ConvertTo(scaled, MatType.CV_8UC1, 255.0);
         using var cropped = new Mat(scaled, new Rect(0, 0, scaled.Cols & -2, scaled.Rows & -2));
@@ -153,4 +169,9 @@ public static class Fourier
         q0.CopyTo(tmp); q3.CopyTo(q0); tmp.CopyTo(q3);
         q1.CopyTo(tmp); q2.CopyTo(q1); tmp.CopyTo(q2);
     }
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
 }

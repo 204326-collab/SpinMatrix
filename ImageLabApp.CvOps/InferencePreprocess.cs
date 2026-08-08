@@ -3,20 +3,26 @@ using OpenCvSharp;
 
 namespace ImageLabApp.CvOps;
 
-/// <summary>
-/// Pipeline de preprocesamiento FIJA para inferencia (Fase 2).
-/// Definida una sola vez y usada siempre igual (debe coincidir con la usada al
-/// entrenar el modelo):
-///   1. Conversión a escala de grises.
-///   2. CLAHE (clip 2.0, tiles 8×8) para normalizar iluminación.
-///   3. Resize a 640×640.
-///   4. Reconversión a 3 canales (YOLO espera entrada BGR de 3 canales).
-///   5. Codificación JPEG calidad 95.
-/// La normalización a [0,1] la hace internamente ultralytics en el microservicio.
-/// </summary>
 public static class InferencePreprocess
 {
+    #region Atributos
+    //******************************************************************
+    //************************** begin region **************************
+    //*************************** Atributos ****************************
+    //******************************************************************
+
     public const int TargetSize = 640;
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
+
+    #region Metodos
+    //******************************************************************
+    //************************** begin region **************************
+    //**************************** Metodos *****************************
+    //******************************************************************
 
     public static byte[] RunToJpeg(ColorImage frame)
     {
@@ -25,7 +31,6 @@ public static class InferencePreprocess
         return buf;
     }
 
-    /// <summary>La misma pipeline, devuelta como imagen para previsualizar en la UI.</summary>
     public static ColorImage Preview(ColorImage frame)
     {
         using var bgr3 = RunToMat(frame);
@@ -46,4 +51,9 @@ public static class InferencePreprocess
         Cv2.CvtColor(resized, bgr3, ColorConversionCodes.GRAY2BGR);
         return bgr3;
     }
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
 }

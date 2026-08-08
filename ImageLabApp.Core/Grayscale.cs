@@ -1,11 +1,13 @@
 namespace ImageLabApp.Core;
 
-/// <summary>
-/// Conversión manual a escala de grises (Unidad 1): Gris = 0.299R + 0.587G + 0.114B.
-/// Implementada desde cero, sin funciones de librería.
-/// </summary>
 public static class Grayscale
 {
+    #region Metodos
+    //******************************************************************
+    //************************** begin region **************************
+    //**************************** Metodos *****************************
+    //******************************************************************
+
     public static GrayImage ToGray(ColorImage src)
     {
         var dst = new GrayImage(src.Width, src.Height);
@@ -20,4 +22,9 @@ public static class Grayscale
         }
         return dst;
     }
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
 }

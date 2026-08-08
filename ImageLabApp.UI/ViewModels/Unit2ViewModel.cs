@@ -10,16 +10,26 @@ namespace ImageLabApp.UI.ViewModels;
 
 public partial class Unit2ViewModel : ObservableObject
 {
+    #region Atributos
+    //******************************************************************
+    //************************** begin region **************************
+    //*************************** Atributos ****************************
+    //******************************************************************
+
     private readonly CaptureService _capture;
+
     private readonly ResultsStore _results;
+
     private readonly BackgroundProcessor _intensityProc = new();
+
     private readonly BackgroundProcessor _linearProc = new();
+
     private readonly BackgroundProcessor _nonLinearProc = new();
+
     private readonly BackgroundProcessor _demoProc = new();
 
-    /// <summary>Imagen base de trabajo para las transformaciones de intensidad
-    /// (la captura en gris, o el resultado del ajuste automático/estiramiento/ecualización).</summary>
     private GrayImage? _base;
+
     private GrayImage? _capturedGray;
 
     [ObservableProperty] private BitmapSource? _original;
@@ -29,31 +39,52 @@ public partial class Unit2ViewModel : ObservableObject
     [ObservableProperty] private string _statsText = "Captura una imagen para empezar.";
     [ObservableProperty] private string _errorText = "";
 
-    // ---- Automático / Manual ----
     [ObservableProperty] private bool _isAutoMode;
+
     [ObservableProperty] private string _diagnosisText = "";
     private AutoAdjustResult? _autoResult;
 
-    // ---- Sliders de intensidad (modo manual) ----
-    [ObservableProperty] private double _beta;        // brillo −100..100
-    [ObservableProperty] private double _alpha = 1;   // contraste 0.2..3
-    [ObservableProperty] private double _gammaValue = 1; // gamma 0.1..3
+    [ObservableProperty] private double _beta;
+    [ObservableProperty] private double _alpha = 1;
+    [ObservableProperty] private double _gammaValue = 1;
 
-    // ---- Demo convolución vs correlación ----
     [ObservableProperty] private BitmapSource? _correlationImage;
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
+
+    #region Propiedades
+    //******************************************************************
+    //************************** begin region **************************
+    //************************** Propiedades ***************************
+    //******************************************************************
+
     [ObservableProperty] private BitmapSource? _convolutionImage;
 
-    // ---- Filtros lineales ----
     public IReadOnlyList<string> LinearFilters { get; } = new[]
         { "Promedio", "Gaussiano", "Realce (sharpen)", "Sobel (magnitud)", "Prewitt (magnitud)", "Laplaciano" };
+
     [ObservableProperty] private string _selectedLinearFilter = "Promedio";
     [ObservableProperty] private int _kernelSize = 3;
     [ObservableProperty] private double _gaussSigma = 1.0;
     [ObservableProperty] private BitmapSource? _linearOutput;
 
-    // ---- Filtros no lineales ----
     public IReadOnlyList<string> NonLinearFilters { get; } = new[]
         { "Mediana", "Máximo", "Mínimo", "Rango", "Bilateral" };
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
+
+    #region Metodos
+    //******************************************************************
+    //************************** begin region **************************
+    //**************************** Metodos *****************************
+    //******************************************************************
+
     [ObservableProperty] private string _selectedNonLinearFilter = "Mediana";
     [ObservableProperty] private int _windowSize = 3;
     [ObservableProperty] private double _bilateralSigmaS = 2.0;
@@ -93,12 +124,14 @@ public partial class Unit2ViewModel : ObservableObject
     }
 
     partial void OnBetaChanged(double value) => RecomputeIntensity();
+
     partial void OnAlphaChanged(double value) => RecomputeIntensity();
+
     partial void OnGammaValueChanged(double value) => RecomputeIntensity();
 
     partial void OnIsAutoModeChanged(bool value)
     {
-        // Cambiar de modo no borra el resultado; en automático solo se diagnostica.
+
         if (value) RunDiagnosis();
     }
 
@@ -117,7 +150,7 @@ public partial class Unit2ViewModel : ObservableObject
         if (_autoResult?.Output is not null)
         {
             _base = _autoResult.Output;
-            Beta = 0; Alpha = 1; GammaValue = 1; // los sliders parten del nuevo resultado
+            Beta = 0; Alpha = 1; GammaValue = 1;
             RecomputeIntensity();
         }
         _results.Add(new ResultRow
@@ -146,7 +179,7 @@ public partial class Unit2ViewModel : ObservableObject
     private void ApplyToBase(Func<GrayImage, GrayImage> op, string name)
     {
         if (_base is null) return;
-        // Se aplica sobre el resultado actual de los sliders para poder encadenar ajustes.
+
         var current = CurrentProcessed();
         _base = op(current);
         Beta = 0; Alpha = 1; GammaValue = 1;
@@ -197,7 +230,7 @@ public partial class Unit2ViewModel : ObservableObject
             () =>
             {
                 var k = Kernels.AsymmetricDemo;
-                // offset 128 para visualizar respuestas con signo
+
                 var corr = Convolution.Correlate(src, k, offset: 128);
                 var conv = Convolution.Convolve(src, k, offset: 128);
                 return (Corr: BitmapConvert.FromGray(corr), Conv: BitmapConvert.FromGray(conv));
@@ -207,7 +240,9 @@ public partial class Unit2ViewModel : ObservableObject
     }
 
     partial void OnSelectedLinearFilterChanged(string value) => RecomputeLinear();
+
     partial void OnKernelSizeChanged(int value) => RecomputeLinear();
+
     partial void OnGaussSigmaChanged(double value) => RecomputeLinear();
 
     private void RecomputeLinear()
@@ -236,8 +271,11 @@ public partial class Unit2ViewModel : ObservableObject
     }
 
     partial void OnSelectedNonLinearFilterChanged(string value) => RecomputeNonLinear();
+
     partial void OnWindowSizeChanged(int value) => RecomputeNonLinear();
+
     partial void OnBilateralSigmaSChanged(double value) => RecomputeNonLinear();
+
     partial void OnBilateralSigmaRChanged(double value) => RecomputeNonLinear();
 
     private void RecomputeNonLinear()
@@ -273,4 +311,9 @@ public partial class Unit2ViewModel : ObservableObject
         try { BitmapConvert.Save(image, dlg.FileName); }
         catch (Exception ex) { ErrorText = "Error al guardar: " + ex.Message; }
     }
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
 }

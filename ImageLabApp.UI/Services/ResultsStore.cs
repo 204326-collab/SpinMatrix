@@ -6,24 +6,42 @@ using System.Windows;
 
 namespace ImageLabApp.UI.Services;
 
-/// <summary>Fila de la tabla de resultados (Fase 1 + Fase 2).</summary>
 public sealed class ResultRow
 {
+    #region Propiedades
+    //******************************************************************
+    //************************** begin region **************************
+    //************************** Propiedades ***************************
+    //******************************************************************
+
     public string Timestamp { get; init; } = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
     public string Operation { get; init; } = "";
     public string Parameters { get; init; } = "";
     public double? Area { get; init; }
+
     public double? Perimeter { get; init; }
+
     public string Centroid { get; init; } = "";
     public double? Circularity { get; init; }
+
     public string Mode { get; init; } = "";
     public string Prediction { get; init; } = "";
     public double? Confidence { get; init; }
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
 }
 
-/// <summary>Tabla de resultados compartida y exportación a CSV.</summary>
 public sealed class ResultsStore
 {
+    #region Metodos
+    //******************************************************************
+    //************************** begin region **************************
+    //**************************** Metodos *****************************
+    //******************************************************************
+
     public ObservableCollection<ResultRow> Rows { get; } = new();
 
     public void Add(ResultRow row)
@@ -58,4 +76,9 @@ public sealed class ResultsStore
             return '"' + s.Replace("\"", "\"\"") + '"';
         return s;
     }
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
 }

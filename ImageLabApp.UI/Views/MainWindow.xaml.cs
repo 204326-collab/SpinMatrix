@@ -7,10 +7,27 @@ namespace ImageLabApp.UI.Views;
 
 public partial class MainWindow : Window
 {
+    #region Atributos
+    //******************************************************************
+    //************************** begin region **************************
+    //*************************** Atributos ****************************
+    //******************************************************************
+
     private const int DwmwaUseImmersiveDarkMode = 20;
 
     [DllImport("dwmapi.dll")]
     private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int value, int size);
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
+
+    #region Constructores
+    //******************************************************************
+    //************************** begin region **************************
+    //************************* Constructores **************************
+    //******************************************************************
 
     public MainWindow(MainViewModel vm)
     {
@@ -18,8 +35,19 @@ public partial class MainWindow : Window
         DataContext = vm;
         SourceInitialized += (_, _) => ApplyDarkTitleBar();
         Loaded += async (_, _) => await vm.StartMqttAsync();
-        Closed += (_, _) => vm.Shutdown();   // libera la cámara
+        Closed += (_, _) => vm.Shutdown();
     }
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
+
+    #region Metodos
+    //******************************************************************
+    //************************** begin region **************************
+    //**************************** Metodos *****************************
+    //******************************************************************
 
     private void ApplyDarkTitleBar()
     {
@@ -27,4 +55,9 @@ public partial class MainWindow : Window
         int enabled = 1;
         DwmSetWindowAttribute(hwnd, DwmwaUseImmersiveDarkMode, ref enabled, sizeof(int));
     }
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
 }

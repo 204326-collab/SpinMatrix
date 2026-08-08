@@ -5,21 +5,55 @@ using System.Text.Json;
 
 namespace ImageLabApp.Inference;
 
-/// <summary>Se lanza cuando el microservicio responde 503 (modelo no disponible).</summary>
 public sealed class ModelUnavailableException : Exception
 {
+    #region Constructores
+    //******************************************************************
+    //************************** begin region **************************
+    //************************* Constructores **************************
+    //******************************************************************
+
     public ModelUnavailableException(string message) : base(message) { }
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
 }
 
-/// <summary>
-/// Cliente HTTP hacia el microservicio Python de inferencia (FastAPI + ultralytics).
-/// Todos los métodos son asíncronos; los errores de red/timeouts se propagan como
-/// HttpRequestException / TaskCanceledException para que la UI los muestre.
-/// </summary>
 public sealed class InferenceClient
 {
+    #region Metodos
+    //******************************************************************
+    //************************** begin region **************************
+    //**************************** Metodos *****************************
+    //******************************************************************
+
     private static readonly JsonSerializerOptions JsonOpts = new() { PropertyNameCaseInsensitive = true };
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
+
+    #region Atributos
+    //******************************************************************
+    //************************** begin region **************************
+    //*************************** Atributos ****************************
+    //******************************************************************
+
     private readonly HttpClient _http;
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
+
+    #region Constructores
+    //******************************************************************
+    //************************** begin region **************************
+    //************************* Constructores **************************
+    //******************************************************************
 
     public InferenceClient(string baseUrl, TimeSpan? timeout = null)
     {
@@ -29,6 +63,17 @@ public sealed class InferenceClient
             Timeout = timeout ?? TimeSpan.FromSeconds(30)
         };
     }
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
+
+    #region Metodos
+    //******************************************************************
+    //************************** begin region **************************
+    //**************************** Metodos *****************************
+    //******************************************************************
 
     public async Task<StatusDto> GetStatusAsync(CancellationToken ct = default)
     {
@@ -62,4 +107,9 @@ public sealed class InferenceClient
         var dto = await resp.Content.ReadFromJsonAsync<T>(JsonOpts, ct);
         return dto ?? throw new InvalidOperationException("Respuesta vacía del microservicio.");
     }
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
 }

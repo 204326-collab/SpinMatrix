@@ -6,17 +6,39 @@ namespace ImageLabApp.UI.Views;
 
 public partial class SplashWindow : Window
 {
-    /// <summary>Duración total del storyboard definido en el XAML.</summary>
+    #region Atributos
+    //******************************************************************
+    //************************** begin region **************************
+    //*************************** Atributos ****************************
+    //******************************************************************
+
     private static readonly TimeSpan SequenceDuration = TimeSpan.FromMilliseconds(2400);
 
     private readonly TaskCompletionSource _animationDone = new();
 
-    /// <summary>
-    /// Se completa cuando la secuencia de entrada terminó. Se mide desde el Loaded
-    /// real de la ventana, no desde el arranque del proceso, porque el tiempo de
-    /// inicialización varía entre equipos y ejecuciones.
-    /// </summary>
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
+
+    #region Propiedades
+    //******************************************************************
+    //************************** begin region **************************
+    //************************** Propiedades ***************************
+    //******************************************************************
+
     public Task AnimationCompleted => _animationDone.Task;
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
+
+    #region Constructores
+    //******************************************************************
+    //************************** begin region **************************
+    //************************* Constructores **************************
+    //******************************************************************
 
     public SplashWindow()
     {
@@ -33,7 +55,17 @@ public partial class SplashWindow : Window
         };
     }
 
-    /// <summary>Desvanece el splash y lo cierra.</summary>
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
+
+    #region Metodos
+    //******************************************************************
+    //************************** begin region **************************
+    //**************************** Metodos *****************************
+    //******************************************************************
+
     public Task FadeOutAndCloseAsync()
     {
         var tcs = new TaskCompletionSource();
@@ -42,4 +74,9 @@ public partial class SplashWindow : Window
         BeginAnimation(OpacityProperty, fade);
         return tcs.Task;
     }
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
 }

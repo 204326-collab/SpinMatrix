@@ -4,9 +4,14 @@ using OpenCvSharp;
 
 namespace ImageLabApp.CvOps;
 
-/// <summary>Conversión entre los tipos de imagen propios y Mat de OpenCV.</summary>
 public static class MatConvert
 {
+    #region Metodos
+    //******************************************************************
+    //************************** begin region **************************
+    //**************************** Metodos *****************************
+    //******************************************************************
+
     public static Mat ToMat(GrayImage img)
     {
         var m = new Mat(img.Height, img.Width, MatType.CV_8UC1);
@@ -54,4 +59,9 @@ public static class MatConvert
             if (!ReferenceEquals(src, m)) src.Dispose();
         }
     }
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
 }

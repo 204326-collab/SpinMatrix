@@ -4,9 +4,14 @@ using OpenCvSharp;
 
 namespace ImageLabApp.Capture;
 
-/// <summary>Resoluciones ofrecidas en la UI.</summary>
 public sealed record CaptureResolution(int Width, int Height)
 {
+    #region Metodos
+    //******************************************************************
+    //************************** begin region **************************
+    //**************************** Metodos *****************************
+    //******************************************************************
+
     public override string ToString() => $"{Width} × {Height}";
 
     public static IReadOnlyList<CaptureResolution> Common { get; } = new[]
@@ -16,26 +21,65 @@ public sealed record CaptureResolution(int Width, int Height)
         new CaptureResolution(1280, 720),
         new CaptureResolution(1920, 1080),
     };
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
 }
 
-/// <summary>
-/// Captura de una cámara local (USB o integrada) con OpenCV.
-/// La lectura corre en un hilo propio y entrega cada frame ya convertido a
-/// <see cref="ColorImage"/>; la UI solo tiene que llevarlo al Dispatcher.
-/// </summary>
 public sealed class CameraFrameSource : IDisposable
 {
+    #region Atributos
+    //******************************************************************
+    //************************** begin region **************************
+    //*************************** Atributos ****************************
+    //******************************************************************
+
     private readonly object _gate = new();
+
     private CancellationTokenSource? _cts;
+
     private Task? _loop;
 
-    /// <summary>Frame nuevo listo para mostrar (se dispara en un hilo de fondo).</summary>
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
+
+    #region Eventos
+    //******************************************************************
+    //************************** begin region **************************
+    //**************************** Eventos *****************************
+    //******************************************************************
+
     public event Action<ColorImage>? FrameReceived;
 
-    /// <summary>Error de apertura o de lectura, con un mensaje para el usuario.</summary>
     public event Action<string>? Failed;
 
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
+
+    #region Propiedades
+    //******************************************************************
+    //************************** begin region **************************
+    //************************** Propiedades ***************************
+    //******************************************************************
+
     public bool IsRunning { get; private set; }
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
+
+    #region Metodos
+    //******************************************************************
+    //************************** begin region **************************
+    //**************************** Metodos *****************************
+    //******************************************************************
 
     public void Start(int index, CaptureResolution resolution, int targetFps)
     {
@@ -60,9 +104,8 @@ public sealed class CameraFrameSource : IDisposable
             _cts = null;
             _loop = null;
         }
-        // Esperar a que el hilo suelte la cámara antes de permitir otra apertura:
-        // si no, el siguiente Start puede fallar con el dispositivo aún ocupado.
-        try { loop?.Wait(TimeSpan.FromSeconds(3)); } catch { /* cancelación esperada */ }
+
+        try { loop?.Wait(TimeSpan.FromSeconds(3)); } catch {  }
         IsRunning = false;
     }
 
@@ -71,7 +114,7 @@ public sealed class CameraFrameSource : IDisposable
         VideoCapture? cap = null;
         try
         {
-            // DirectShow es el backend estable en Windows para webcams USB.
+
             cap = new VideoCapture(index, VideoCaptureAPIs.DSHOW);
             if (!cap.IsOpened())
             {
@@ -90,7 +133,7 @@ public sealed class CameraFrameSource : IDisposable
             {
                 if (!cap.Read(frame) || frame.Empty())
                 {
-                    // Un frame suelto puede fallar sin que la cámara se haya perdido.
+
                     if (ct.WaitHandle.WaitOne(delayMs)) break;
                     continue;
                 }
@@ -123,4 +166,9 @@ public sealed class CameraFrameSource : IDisposable
     }
 
     public void Dispose() => Stop();
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
 }

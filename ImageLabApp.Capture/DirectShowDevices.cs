@@ -3,18 +3,28 @@ using System.Runtime.InteropServices.ComTypes;
 
 namespace ImageLabApp.Capture;
 
-/// <summary>
-/// Enumera las cámaras a través de DirectShow.
-///
-/// Por qué esto y no WMI: OpenCV (backend DSHOW en Windows) abre las cámaras por
-/// índice, y ese índice es la posición en ESTA enumeración. El orden de WMI no
-/// coincide y además varía entre arranques, así que emparejar nombres por orden
-/// de WMI acaba etiquetando mal los dispositivos.
-/// </summary>
 internal static class DirectShowDevices
 {
+    #region Atributos
+    //******************************************************************
+    //************************** begin region **************************
+    //*************************** Atributos ****************************
+    //******************************************************************
+
     private static readonly Guid ClsidSystemDeviceEnum = new("62BE5D10-60EB-11d0-BD3B-00A0C911CE86");
+
     private static readonly Guid VideoInputDeviceCategory = new("860BB310-5D01-11d0-BD3B-00A0C911CE86");
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
+
+    #region Tipos anidados
+    //******************************************************************
+    //************************** begin region **************************
+    //************************* Tipos anidados *************************
+    //******************************************************************
 
     [ComImport, Guid("29840822-5B84-11D0-BD3B-00A0C911CE86"),
      InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
@@ -38,7 +48,17 @@ internal static class DirectShowDevices
                   [MarshalAs(UnmanagedType.Struct)] ref object value);
     }
 
-    /// <summary>Nombres amigables en el mismo orden que los índices de OpenCV.</summary>
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
+
+    #region Metodos
+    //******************************************************************
+    //************************** begin region **************************
+    //**************************** Metodos *****************************
+    //******************************************************************
+
     public static List<string> ListNames()
     {
         var names = new List<string>();
@@ -53,7 +73,7 @@ internal static class DirectShowDevices
             if (comObj is not ICreateDevEnum devEnum) return names;
 
             Guid category = VideoInputDeviceCategory;
-            // Devuelve S_FALSE (1) cuando la categoría existe pero no hay dispositivos.
+
             if (devEnum.CreateClassEnumerator(ref category, out enumMoniker, 0) != 0 || enumMoniker is null)
                 return names;
 
@@ -73,7 +93,7 @@ internal static class DirectShowDevices
         }
         catch
         {
-            // Sin DirectShow disponible se devuelve lo obtenido hasta aquí.
+
         }
         finally
         {
@@ -106,4 +126,9 @@ internal static class DirectShowDevices
             if (bagObj is not null) Marshal.ReleaseComObject(bagObj);
         }
     }
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
 }

@@ -11,13 +11,18 @@ namespace ImageLabApp.UI;
 
 public partial class App : Application
 {
+    #region Atributos
+    //******************************************************************
+    //************************** begin region **************************
+    //*************************** Atributos ****************************
+    //******************************************************************
+
     private ServiceProvider? _services;
 
     protected override async void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
 
-        // El splash se muestra mientras se inicializa el motor de procesamiento.
         var splash = new SplashWindow();
         splash.Show();
 
@@ -56,12 +61,8 @@ public partial class App : Application
             args.Handled = true;
         };
 
-        // Precarga de OpenCV en segundo plano: evita el tirón al abrir la pestaña de Fourier.
         var warmup = Task.Run(WarmUpImagingEngine);
 
-        // Esperar a que termine la animación del splash (no un retardo fijo: el tiempo
-        // de arranque varía) y a que el motor esté precargado. El timeout evita que la
-        // app quede atrapada en el splash si algo se cuelga.
         var ready = Task.WhenAll(warmup, splash.AnimationCompleted);
         await Task.WhenAny(ready, Task.Delay(TimeSpan.FromSeconds(15)));
 
@@ -73,10 +74,17 @@ public partial class App : Application
         await splash.FadeOutAndCloseAsync();
     }
 
-    /// <summary>
-    /// Fuerza la carga del runtime nativo de OpenCV con una operación trivial,
-    /// para que el primer filtro real no pague el costo de inicialización.
-    /// </summary>
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
+
+    #region Metodos
+    //******************************************************************
+    //************************** begin region **************************
+    //**************************** Metodos *****************************
+    //******************************************************************
+
     private static void WarmUpImagingEngine()
     {
         try
@@ -86,7 +94,7 @@ public partial class App : Application
         }
         catch
         {
-            // Si falla, la app sigue: el error real se mostrará al usar la pestaña.
+
         }
     }
 
@@ -95,4 +103,9 @@ public partial class App : Application
         _services?.Dispose();
         base.OnExit(e);
     }
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
 }

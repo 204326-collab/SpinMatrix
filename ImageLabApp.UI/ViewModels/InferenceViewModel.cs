@@ -14,8 +14,16 @@ namespace ImageLabApp.UI.ViewModels;
 
 public partial class InferenceViewModel : ObservableObject
 {
+    #region Atributos
+    //******************************************************************
+    //************************** begin region **************************
+    //*************************** Atributos ****************************
+    //******************************************************************
+
     private readonly CaptureService _capture;
+
     private readonly ResultsStore _results;
+
     private readonly InferenceClient _client;
 
     [ObservableProperty] private BitmapSource? _preprocessedImage;
@@ -26,14 +34,27 @@ public partial class InferenceViewModel : ObservableObject
     [ObservableProperty] private bool _isBusy;
 
     [ObservableProperty] private bool _canClassify;
+
     [ObservableProperty] private bool _canDetect;
     [ObservableProperty] private bool _canSegment;
 
     [ObservableProperty] private bool _modeClassify;
+
     [ObservableProperty] private bool _modeDetect = true;
     [ObservableProperty] private bool _modeSegment;
 
     private byte[]? _preprocessedJpeg;
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
+
+    #region Constructores
+    //******************************************************************
+    //************************** begin region **************************
+    //************************* Constructores **************************
+    //******************************************************************
 
     public InferenceViewModel(CaptureService capture, ResultsStore results, InferenceClient client)
     {
@@ -43,6 +64,17 @@ public partial class InferenceViewModel : ObservableObject
         _capture.CaptureChanged += OnCaptureChanged;
     }
 
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
+
+    #region Metodos
+    //******************************************************************
+    //************************** begin region **************************
+    //**************************** Metodos *****************************
+    //******************************************************************
+
     private void OnCaptureChanged()
     {
         var color = _capture.Captured!;
@@ -50,8 +82,7 @@ public partial class InferenceViewModel : ObservableObject
         {
             try
             {
-                // Pipeline FIJA de preprocesamiento (ver InferencePreprocess):
-                // gris → CLAHE 2.0/8×8 → resize 640×640 → 3 canales → JPEG 95.
+
                 var preview = InferencePreprocess.Preview(color);
                 var jpeg = InferencePreprocess.RunToJpeg(color);
                 var bmp = BitmapConvert.FromColor(preview);
@@ -143,6 +174,17 @@ public partial class InferenceViewModel : ObservableObject
         });
     }
 
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
+
+    #region Atributos
+    //******************************************************************
+    //************************** begin region **************************
+    //*************************** Atributos ****************************
+    //******************************************************************
+
     private async Task RunDetectAsync()
     {
         var r = await _client.DetectAsync(_preprocessedJpeg!);
@@ -206,6 +248,17 @@ public partial class InferenceViewModel : ObservableObject
         }
     }
 
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
+
+    #region Metodos
+    //******************************************************************
+    //************************** begin region **************************
+    //**************************** Metodos *****************************
+    //******************************************************************
+
     private BitmapSource? RenderOverlay(Action<DrawingContext> draw)
     {
         if (PreprocessedImage is null) return null;
@@ -241,4 +294,9 @@ public partial class InferenceViewModel : ObservableObject
         try { BitmapConvert.Save(image, dlg.FileName); }
         catch (Exception ex) { ErrorText = "Error al guardar: " + ex.Message; }
     }
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
 }

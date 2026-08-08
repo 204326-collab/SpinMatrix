@@ -1,18 +1,29 @@
 namespace ImageLabApp.Core;
 
-/// <summary>
-/// Convolución/correlación 2D implementada desde cero (Unidad 2),
-/// con padding tipo replicate (se extiende el borde).
-/// </summary>
 public static class Convolution
 {
-    /// <summary>Correlación: el kernel se aplica tal cual, sin girar.</summary>
+    #region Metodos
+    //******************************************************************
+    //************************** begin region **************************
+    //**************************** Metodos *****************************
+    //******************************************************************
+
     public static GrayImage Correlate(GrayImage src, double[,] kernel, double offset = 0)
         => Apply(src, kernel, flip: false, offset);
 
-    /// <summary>Convolución: el kernel se gira 180° antes de aplicarse.</summary>
     public static GrayImage Convolve(GrayImage src, double[,] kernel, double offset = 0)
         => Apply(src, kernel, flip: true, offset);
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
+
+    #region Atributos
+    //******************************************************************
+    //************************** begin region **************************
+    //*************************** Atributos ****************************
+    //******************************************************************
 
     private static GrayImage Apply(GrayImage src, double[,] k, bool flip, double offset)
     {
@@ -42,7 +53,6 @@ public static class Convolution
         return dst;
     }
 
-    /// <summary>Respuesta cruda (double, con signo) de la correlación, para gradientes.</summary>
     private static double[] RawCorrelate(GrayImage src, double[,] k)
     {
         int kh = k.GetLength(0), kw = k.GetLength(1);
@@ -70,7 +80,17 @@ public static class Convolution
         return raw;
     }
 
-    /// <summary>Magnitud del gradiente: sqrt(Gx² + Gy²), recortada a [0,255].</summary>
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
+
+    #region Metodos
+    //******************************************************************
+    //************************** begin region **************************
+    //**************************** Metodos *****************************
+    //******************************************************************
+
     public static GrayImage GradientMagnitude(GrayImage src, double[,] gx, double[,] gy)
     {
         var rx = RawCorrelate(src, gx);
@@ -80,4 +100,9 @@ public static class Convolution
             dst.Pixels[i] = (byte)Math.Clamp((int)Math.Round(Math.Sqrt(rx[i] * rx[i] + ry[i] * ry[i])), 0, 255);
         return dst;
     }
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
 }

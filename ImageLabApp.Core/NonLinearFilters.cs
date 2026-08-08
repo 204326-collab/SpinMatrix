@@ -1,11 +1,13 @@
 namespace ImageLabApp.Core;
 
-/// <summary>
-/// Filtros no lineales implementados desde cero (Unidad 2): mediana, máximo,
-/// mínimo, rango y bilateral. Todos con padding tipo replicate.
-/// </summary>
 public static class NonLinearFilters
 {
+    #region Metodos
+    //******************************************************************
+    //************************** begin region **************************
+    //**************************** Metodos *****************************
+    //******************************************************************
+
     public static GrayImage Median(GrayImage src, int window) => ApplyWindow(src, window, values =>
     {
         Array.Sort(values);
@@ -16,7 +18,6 @@ public static class NonLinearFilters
 
     public static GrayImage Min(GrayImage src, int window) => ApplyWindow(src, window, values => values.Min());
 
-    /// <summary>Rango: max(vecindad) − min(vecindad). Resalta bordes.</summary>
     public static GrayImage Range(GrayImage src, int window) => ApplyWindow(src, window, values => (byte)(values.Max() - values.Min()));
 
     private static GrayImage ApplyWindow(GrayImage src, int window, Func<byte[], byte> reducer)
@@ -47,10 +48,17 @@ public static class NonLinearFilters
         return dst;
     }
 
-    /// <summary>
-    /// Filtro bilateral: peso espacial (gaussiano en distancia) × peso de rango
-    /// (gaussiano en diferencia de intensidad). Suaviza preservando bordes.
-    /// </summary>
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
+
+    #region Atributos
+    //******************************************************************
+    //************************** begin region **************************
+    //*************************** Atributos ****************************
+    //******************************************************************
+
     public static GrayImage Bilateral(GrayImage src, int window, double sigmaSpatial, double sigmaRange)
     {
         if (window % 2 == 0) window++;
@@ -58,13 +66,11 @@ public static class NonLinearFilters
         int w = src.Width, h = src.Height;
         var dst = new GrayImage(w, h);
 
-        // Precalcular pesos espaciales
         var spatial = new double[window, window];
         for (int dy = -r; dy <= r; dy++)
             for (int dx = -r; dx <= r; dx++)
                 spatial[dy + r, dx + r] = Math.Exp(-(dx * dx + dy * dy) / (2 * sigmaSpatial * sigmaSpatial));
 
-        // Precalcular pesos de rango para las 256 diferencias posibles
         var range = new double[256];
         for (int d = 0; d < 256; d++)
             range[d] = Math.Exp(-(double)(d * d) / (2 * sigmaRange * sigmaRange));
@@ -92,4 +98,9 @@ public static class NonLinearFilters
         });
         return dst;
     }
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
 }

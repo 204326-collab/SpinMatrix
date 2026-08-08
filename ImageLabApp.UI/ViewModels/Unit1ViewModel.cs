@@ -8,12 +8,30 @@ using ImageLabApp.UI.Services;
 
 namespace ImageLabApp.UI.ViewModels;
 
-/// <summary>Celda de la matriz de prueba para la demo de vecindad/distancias.</summary>
 public partial class CellViewModel : ObservableObject
 {
+    #region Propiedades
+    //******************************************************************
+    //************************** begin region **************************
+    //************************** Propiedades ***************************
+    //******************************************************************
+
     public int X { get; }
+
     public int Y { get; }
+
     public int Value { get; }
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
+
+    #region Metodos
+    //******************************************************************
+    //************************** begin region **************************
+    //**************************** Metodos *****************************
+    //******************************************************************
 
     [ObservableProperty] private bool _isA;
     [ObservableProperty] private bool _isB;
@@ -24,12 +42,25 @@ public partial class CellViewModel : ObservableObject
     {
         X = x; Y = y; Value = value;
     }
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
 }
 
 public partial class Unit1ViewModel : ObservableObject
 {
+    #region Atributos
+    //******************************************************************
+    //************************** begin region **************************
+    //*************************** Atributos ****************************
+    //******************************************************************
+
     private readonly CaptureService _capture;
+
     private readonly BackgroundProcessor _subProc = new();
+
     private readonly BackgroundProcessor _quantProc = new();
 
     [ObservableProperty] private BitmapSource? _original;
@@ -40,9 +71,20 @@ public partial class Unit1ViewModel : ObservableObject
     [ObservableProperty] private string _errorText = "";
 
     [ObservableProperty] private int _subsampleN = 4;
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
+
+    #region Propiedades
+    //******************************************************************
+    //************************** begin region **************************
+    //************************** Propiedades ***************************
+    //******************************************************************
+
     [ObservableProperty] private int _quantBits = 4;
 
-    // Demo de vecindad sobre una matriz de prueba 8×8
     public ObservableCollection<CellViewModel> Cells { get; } = new();
     public const int GridSize = 8;
     [ObservableProperty] private string _distanceText = "Haz clic en un píxel para elegir A, luego otro para B.";
@@ -62,6 +104,17 @@ public partial class Unit1ViewModel : ObservableObject
                 Cells.Add(new CellViewModel(x, y, rng.Next(0, 256)));
     }
 
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
+
+    #region Metodos
+    //******************************************************************
+    //************************** begin region **************************
+    //**************************** Metodos *****************************
+    //******************************************************************
+
     private void OnCaptureChanged()
     {
         var color = _capture.Captured!;
@@ -75,6 +128,7 @@ public partial class Unit1ViewModel : ObservableObject
     }
 
     partial void OnSubsampleNChanged(int value) => RecomputeSubsample();
+
     partial void OnQuantBitsChanged(int value) => RecomputeQuantize();
 
     private void RecomputeSubsample()
@@ -104,7 +158,7 @@ public partial class Unit1ViewModel : ObservableObject
     {
         if (_cellA is null || _cellB is not null)
         {
-            // Empezar selección nueva
+
             foreach (var c in Cells) { c.IsA = false; c.IsB = false; c.IsN4 = false; c.IsNd = false; }
             _cellA = cell;
             _cellB = null;
@@ -143,4 +197,9 @@ public partial class Unit1ViewModel : ObservableObject
         if (x < 0 || y < 0 || x >= GridSize || y >= GridSize) return null;
         return Cells[y * GridSize + x];
     }
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
 }

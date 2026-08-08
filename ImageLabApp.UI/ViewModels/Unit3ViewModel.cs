@@ -11,8 +11,16 @@ namespace ImageLabApp.UI.ViewModels;
 
 public partial class Unit3ViewModel : ObservableObject
 {
+    #region Atributos
+    //******************************************************************
+    //************************** begin region **************************
+    //*************************** Atributos ****************************
+    //******************************************************************
+
     private readonly CaptureService _capture;
+
     private readonly BackgroundProcessor _proc = new();
+
     private GrayImage? _gray;
 
     public IReadOnlyList<FreqFilterFamily> Families { get; } =
@@ -37,6 +45,17 @@ public partial class Unit3ViewModel : ObservableObject
         _capture.CaptureChanged += OnCaptureChanged;
     }
 
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
+
+    #region Metodos
+    //******************************************************************
+    //************************** begin region **************************
+    //**************************** Metodos *****************************
+    //******************************************************************
+
     private void OnCaptureChanged()
     {
         _gray = _capture.CapturedGray!;
@@ -51,7 +70,9 @@ public partial class Unit3ViewModel : ObservableObject
     }
 
     partial void OnIsHighPassChanged(bool value) => Recompute();
+
     partial void OnD0Changed(double value) => Recompute();
+
     partial void OnOrderChanged(int value) => Recompute();
 
     private void Recompute()
@@ -89,4 +110,9 @@ public partial class Unit3ViewModel : ObservableObject
         try { BitmapConvert.Save(image, dlg.FileName); }
         catch (Exception ex) { ErrorText = "Error al guardar: " + ex.Message; }
     }
+
+    //******************************************************************
+    //*************************** end region ***************************
+    //******************************************************************
+    #endregion
 }
