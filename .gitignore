@@ -9,5 +9,23 @@ __pycache__/
 .venv/
 *.pyc
 
-# Modelos entrenados (pesados)
-PyInferenceService/models/*.pt
+# Modelos entrenados (pesados, no se versionan)
+*.pt
+*.onnx
+
+# Salidas intermedias de tools/ (demo, tomas de video, MP4 final)
+docs/assets/_build/
+*.mp4
+*.mkv
+*.wav
+
+# Exportaciones y temporales
+*.zip
+results*.csv
+resultados*.csv
+
+# Editores / herramientas locales
+.claude/
+.vscode/
+*.swp
+Thumbs.db
