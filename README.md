@@ -7,6 +7,8 @@
 **Laboratorio de procesamiento digital de imágenes en tiempo real**
 captura (ESP32-S3-CAM por MQTT, webcam o archivo) → procesa (U1–U4) → mide → infiere (FastAPI + YOLO)
 
+**Español** · [English](README.en.md)
+
 ![.NET 8](https://img.shields.io/badge/.NET-8-512BD4?logo=dotnet&logoColor=white)
 ![WPF](https://img.shields.io/badge/UI-WPF%20%2B%20MVVM-0B0F19)
 ![OpenCvSharp4](https://img.shields.io/badge/OpenCvSharp4-4.10-5C3EE8?logo=opencv&logoColor=white)
